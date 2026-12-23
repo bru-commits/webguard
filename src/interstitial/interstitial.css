@@ -1,0 +1,40 @@
+body { min-height: 100vh; display: grid; place-items: center; }
+
+.shell { width: min(560px, 92vw); padding: 24px 0; }
+
+.panel {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  padding: 28px 28px 22px;
+}
+
+.badge {
+  display: inline-block;
+  margin: 0 0 12px;
+  padding: 4px 10px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+  background: var(--muted-bg);
+  color: var(--muted);
+}
+.badge.high { background: var(--high-bg); color: var(--high); }
+.badge.suspicious { background: var(--warn-bg); color: var(--warn); }
+.badge.low, .badge.trusted { background: var(--low-bg); color: var(--low); }
+
+h1 { font-size: 22px; line-height: 1.25; margin: 0 0 10px; }
+.summary { margin: 0 0 12px; }
+.host { font-family: ui-monospace, Menlo, Consolas, monospace; color: var(--muted); word-break: break-all; margin: 0 0 16px; }
+
+.section { font-size: 12px; text-transform: uppercase; letter-spacing: 0.06em; color: var(--muted); margin: 14px 0 6px; }
+.reasons { margin: 0; padding-left: 18px; color: var(--text); }
+.reasons li { margin: 4px 0; }
+
+.actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 18px; }
+.actions button { padding: 9px 14px; }
+
+.fine { font-size: 12px; color: var(--muted); margin: 14px 0 0; }
+.brand { text-align: center; font-size: 12px; color: var(--muted); margin-top: 12px; }

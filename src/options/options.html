@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>CyberByte WebGuard · Settings</title>
+  <link rel="stylesheet" href="../shared.css">
+  <link rel="stylesheet" href="options.css">
+</head>
+<body>
+  <div class="page">
+    <header class="page-head">
+      <img src="../../icons/icon48.png" alt="" width="36" height="36">
+      <div>
+        <h1>CyberByte WebGuard</h1>
+        <p class="muted">Settings, threat feeds and domain lists · CyberByte Network™</p>
+      </div>
+    </header>
+
+    <section class="card">
+      <h2>Protection</h2>
+      <label class="setting"><span><strong>Protection enabled</strong><small>Turns all navigation checks on or off.</small></span>
+        <span class="switch"><input type="checkbox" data-key="protectionEnabled"><span></span></span></label>
+      <label class="setting"><span><strong>Desktop notifications</strong><small>Notify when a site is flagged. Each domain notifies at most once per hour.</small></span>
+        <span class="switch"><input type="checkbox" data-key="notifications"><span></span></span></label>
+    </section>
+
+    <section class="card">
+      <h2>Blocking and warnings</h2>
+      <label class="setting"><span><strong>Block confirmed threats</strong><small>Recommended. Sites listed in a threat feed are blocked before they load.</small></span>
+        <span class="switch"><input type="checkbox" data-key="blockConfirmed"><span></span></span></label>
+      <label class="setting"><span><strong>Warn about suspicious sites</strong><small>Show a warning page for heuristic indicators. Not a confirmed threat.</small></span>
+        <span class="switch"><input type="checkbox" data-key="warnSuspicious"><span></span></span></label>
+      <label class="setting"><span><strong>Block suspicious sites too</strong><small>Stricter. May block legitimate sites with unusual names.</small></span>
+        <span class="switch"><input type="checkbox" data-key="blockSuspicious"><span></span></span></label>
+    </section>
+
+    <section class="card">
+      <h2>Threat intelligence feeds</h2>
+      <p class="muted small">Feeds are downloaded and matched on this device. Visited domains are never sent to these services.</p>
+      <label class="setting"><span><strong>OpenPhish</strong><small>Phishing URLs</small></span>
+        <span class="switch"><input type="checkbox" data-feed="openphish"><span></span></span></label>
+      <label class="setting"><span><strong>URLhaus</strong><small>Malware distribution URLs (abuse.ch). Requires a free abuse.ch Auth-Key.</small></span>
+        <span class="switch"><input type="checkbox" data-feed="urlhaus"><span></span></span></label>
+      <div class="field">
+        <label for="urlhausKey">URLhaus Auth-Key</label>
+        <div class="row">
+          <input id="urlhausKey" type="password" autocomplete="off" placeholder="Optional. Only used for URLhaus downloads.">
+          <button type="button" data-save-key="urlhausKey" data-note="URLhaus Auth-Key saved.">Save key</button>
+        </div>
+      </div>
+      <label class="setting"><span><strong>PhishTank</strong><small>Verified phishing URLs. Requires a free API key.</small></span>
+        <span class="switch"><input type="checkbox" data-feed="phishtank"><span></span></span></label>
+      <div class="field">
+        <label for="phishtankKey">PhishTank API key</label>
+        <div class="row">
+          <input id="phishtankKey" type="password" autocomplete="off" placeholder="Optional. Only used for PhishTank downloads.">
+          <button type="button" data-save-key="phishtankKey" data-note="PhishTank key saved.">Save key</button>
+        </div>
+      </div>
+      <ul class="list" id="feedStatus"></ul>
+      <div class="row">
+        <button class="primary" id="refreshFeeds">Refresh feeds now</button>
+        <span class="small muted" id="refreshNote"></span>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2>Allowlist</h2>
+      <p class="muted small">Allowlisted domains (and their subdomains) are never warned about or blocked by WebGuard. Confirmed feed matches are still shown in the popup.</p>
+      <form class="row" data-list="allow">
+        <input type="text" name="host" placeholder="example.com" autocomplete="off" required>
+        <button class="primary" type="submit">Add</button>
+      </form>
+      <p class="error small" data-error="allow"></p>
+      <ul class="list" id="allowList"></ul>
+    </section>
+
+    <section class="card">
+      <h2>Blocklist</h2>
+      <p class="muted small">Domains you block here are always blocked, including suspicious ones.</p>
+      <form class="row" data-list="block">
+        <input type="text" name="host" placeholder="example.com" autocomplete="off" required>
+        <button class="danger" type="submit">Add</button>
+      </form>
+      <p class="error small" data-error="block"></p>
+      <ul class="list" id="blockList"></ul>
+    </section>
+
+    <p class="foot small muted">
+      WebGuard stores settings, lists, feed data and a log of flagged hostnames on this device only.
+      It never collects browsing history, cookies, passwords or tokens. See PRIVACY.md.
+    </p>
+  </div>
+  <script type="module" src="options.js"></script>
+</body>
+</html>

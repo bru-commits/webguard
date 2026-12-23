@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>CyberByte WebGuard · Site warning</title>
+  <link rel="stylesheet" href="../shared.css">
+  <link rel="stylesheet" href="interstitial.css">
+</head>
+<body>
+  <main class="shell">
+    <div class="panel" id="panel">
+      <p class="badge" id="badge">Checking site…</p>
+      <h1 id="title">WebGuard is checking this site</h1>
+      <p class="summary" id="summary"></p>
+      <p class="host" id="host"></p>
+
+      <div id="details" hidden>
+        <h2 class="section" id="detailsTitle">Details</h2>
+        <ul class="reasons" id="reasons"></ul>
+      </div>
+
+      <div class="actions">
+        <button class="primary" id="back">Go back</button>
+        <button class="danger" id="proceed" hidden>Proceed anyway (30 min)</button>
+        <button id="allow" hidden>Always allow this site</button>
+        <button id="block" hidden>Block this site</button>
+      </div>
+      <p class="fine" id="fine"></p>
+    </div>
+    <p class="brand">CyberByte WebGuard · CyberByte Network™</p>
+  </main>
+  <script type="module" src="interstitial.js"></script>
+</body>
+</html>

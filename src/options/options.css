@@ -1,0 +1,37 @@
+.page { max-width: 680px; margin: 0 auto; padding: 24px 16px 40px; }
+
+.page-head { display: flex; align-items: center; gap: 12px; margin-bottom: 16px; }
+.page-head h1 { margin: 0; font-size: 20px; }
+.page-head p { margin: 2px 0 0; }
+
+.card h2 { margin: 0 0 10px; font-size: 15px; }
+
+.setting {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 10px 0;
+  border-top: 1px solid var(--border);
+  cursor: pointer;
+}
+.setting:first-of-type { border-top: none; }
+.setting small { display: block; color: var(--muted); font-size: 12px; }
+
+.field { margin: 12px 0; }
+.field label { display: block; font-weight: 600; margin-bottom: 6px; }
+.field .row input { flex: 1; }
+
+.row { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; margin: 8px 0; }
+.row input[type="text"] { flex: 1; }
+
+.error { color: var(--high); min-height: 1em; margin: 0; }
+.foot { margin-top: 18px; }
+
+#feedStatus li { display: flex; justify-content: space-between; gap: 12px; }
+#feedStatus .status-ok { color: var(--low); }
+#feedStatus .status-error { color: var(--warn); }
+#feedStatus .status-off { color: var(--muted); }
+
+.list li { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+.list button { padding: 3px 9px; font-size: 12px; }

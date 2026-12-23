@@ -1,0 +1,29 @@
+body { width: 360px; }
+
+.top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 12px 14px;
+  border-bottom: 1px solid var(--border);
+  background: var(--card);
+}
+.brand { display: flex; align-items: center; gap: 10px; }
+.brand img { border-radius: 6px; }
+
+main { padding: 10px; }
+
+.foot {
+  padding: 8px 14px 12px;
+  border-top: 1px solid var(--border);
+  background: var(--card);
+}
+
+.verdict-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+.verdict-text { margin: 8px 0 4px; }
+.verdict-text strong { display: block; font-size: 15px; }
+.sub-title { font-size: 12px; font-weight: 600; margin: 10px 0 4px; color: var(--muted); }
+.actions { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px; }
+.feed-status-ok { color: var(--low); }
+.feed-status-error { color: var(--warn); }
+.feed-status-disabled, .feed-status-pending { color: var(--muted); }
