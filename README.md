@@ -2,7 +2,7 @@
 
 A lightweight, open-source browser extension that blocks malicious, phishing, and scam websites before they load. 
 
-Built by **CyberByte™** ([@cyberbytedc](https://x.com)).
+Built by **CyberByte™** ([@cyberbytedc](https://x.com/cyberbytedc)).
 
 ---
 
